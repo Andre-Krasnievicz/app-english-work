@@ -81,6 +81,9 @@ export default function NewHomework() {
           <div className="help">
             Number the questions (<code>1.</code>) and letter the options (<code>a)</code>). Mark the correct one with <code>*</code> at the end. A
             question with no options becomes a written answer.
+            <br />
+            Story: write blanks as <code>(1) ____</code> and add <code>Word Bank: in, on, at</code> (each word used once) or{" "}
+            <code>--Word Bank: in, on, at</code> (words can repeat). Optional key at the end: <code>Answers: 1. in, 2. on</code>.
           </div>
           <textarea id="text" className="mono" value={text} onChange={(e) => setText(e.target.value)} placeholder={PLACEHOLDER} />
         </div>
@@ -89,10 +92,18 @@ export default function NewHomework() {
             {busy ? "Publishing…" : "Publish homework"}
           </button>
           <span className="status">
-            {plural(parsed.questions.length, "question", "questions")}
+            {parsed.story ? plural(parsed.questions.length, "blank", "blanks") : plural(parsed.questions.length, "question", "questions")}
+            {parsed.story?.wordBank ? ` · ${plural(parsed.story.wordBank.words.length, "word", "words")} in the bank` : ""}
             {choice ? ` · answer key for ${withKey} of ${choice}` : ""}
           </span>
         </div>
+        {parsed.warnings.length ? (
+          <ul className="warn">
+            {parsed.warnings.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        ) : null}
         {error ? <p className="err">{error}</p> : null}
       </section>
 
@@ -100,7 +111,13 @@ export default function NewHomework() {
         <div className="sticky">
           <label>Preview: what the student will see</label>
           {text.trim() ? (
-            <QuestionSheet title={title.trim() || "Homework"} intro={parsed.intro} questions={parsed.questions} mode="preview" />
+            <QuestionSheet
+              title={title.trim() || "Homework"}
+              intro={parsed.intro}
+              questions={parsed.questions}
+              story={parsed.story}
+              mode="preview"
+            />
           ) : (
             <article className="sheet">
               <div className="empty">The preview shows up as you type.</div>

@@ -25,5 +25,17 @@ export function cleanAnswers(hw: Homework, input: unknown): Answers {
       out[String(i)] = v.slice(0, 5000);
     }
   });
+
+  // Single-use word bank: a word fills one blank only (the first one that used it).
+  const bank = hw.story?.wordBank;
+  if (bank && !bank.reusable) {
+    const seen = new Set<number>();
+    hw.questions.forEach((_, i) => {
+      const v = out[String(i)];
+      if (typeof v !== "number") return;
+      if (seen.has(v)) delete out[String(i)];
+      else seen.add(v);
+    });
+  }
   return out;
 }

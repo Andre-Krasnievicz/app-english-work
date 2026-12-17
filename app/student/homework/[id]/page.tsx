@@ -90,7 +90,7 @@ export default function AnswerHomeworkPage() {
         ) : null}
       </div>
 
-      <QuestionSheet title={hw.title} intro={hw.intro} questions={hw.questions} mode={done ? "review" : "answer"} answers={answers} onChange={change}>
+      <QuestionSheet title={hw.title} intro={hw.intro} questions={hw.questions} story={hw.story} mode={done ? "review" : "answer"} answers={answers} onChange={change}>
         {!done ? (
           <div className="bar">
             <button className="primary" onClick={submit} disabled={busy}>

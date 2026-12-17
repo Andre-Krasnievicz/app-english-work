@@ -1,6 +1,7 @@
 "use client";
 
-import type { Answers, Question } from "@/lib/types";
+import type { Answers, Question, Story } from "@/lib/types";
+import StoryBody from "./StoryBody";
 
 const LETTERS = "abcdefgh";
 
@@ -16,13 +17,15 @@ type Props = {
   title: string;
   intro?: string;
   questions: Question[];
+  /** Story homework: the questions are its blanks. */
+  story?: Story | null;
   mode: SheetMode;
   answers?: Answers;
   onChange?: (index: number, value: number | string) => void;
   children?: React.ReactNode;
 };
 
-export default function QuestionSheet({ title, intro, questions, mode, answers = {}, onChange, children }: Props) {
+export default function QuestionSheet({ title, intro, questions, story, mode, answers = {}, onChange, children }: Props) {
   return (
     <article className="sheet">
       <h2>{title || "Homework"}</h2>
@@ -30,7 +33,9 @@ export default function QuestionSheet({ title, intro, questions, mode, answers =
 
       {questions.length === 0 ? <div className="empty">No questions found.</div> : null}
 
-      {questions.map((q, i) => {
+      {story ? <StoryBody story={story} questions={questions} mode={mode} answers={answers} onChange={onChange} /> : null}
+
+      {!story && questions.map((q, i) => {
         const pick = answers[String(i)];
         const hasKey = q.correct !== null;
         return (

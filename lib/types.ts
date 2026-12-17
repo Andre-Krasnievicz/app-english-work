@@ -5,11 +5,28 @@ export type Question = {
   correct: number | null;
 };
 
+/** A piece of a story paragraph: plain text, or the index of the question that fills that blank. */
+export type StoryPiece = string | number;
+
+export type WordBank = {
+  words: string[];
+  /** The teacher wrote "--Word Bank:": a word may fill more than one blank. */
+  reusable: boolean;
+};
+
+/** Fill-in-the-blanks story. Each blank is a question whose options are the word bank (or a written answer without one). */
+export type Story = {
+  wordBank: WordBank | null;
+  paragraphs: StoryPiece[][];
+};
+
 export type Homework = {
   id: string;
   title: string;
   intro: string;
   questions: Question[];
+  /** Set for story homework: the questions are its blanks, in order. */
+  story: Story | null;
   createdAt: string;
 };
 

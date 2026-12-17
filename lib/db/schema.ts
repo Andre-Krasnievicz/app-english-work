@@ -1,11 +1,13 @@
 import { jsonb, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
-import type { Answers, Question } from "../types";
+import type { Answers, Question, Story } from "../types";
 
 export const homeworks = pgTable("homeworks", {
   id: uuid("id").primaryKey().defaultRandom(),
   title: text("title").notNull(),
   intro: text("intro").notNull().default(""),
   questions: jsonb("questions").$type<Question[]>().notNull(),
+  /** Null for regular question lists. */
+  story: jsonb("story").$type<Story>(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

@@ -62,7 +62,7 @@ export default function TeacherHomeworkPage() {
         </div>
       </div>
 
-      <QuestionSheet title={hw.title} intro={hw.intro} questions={hw.questions} mode={sub ? "review" : "preview"} answers={sub?.answers}>
+      <QuestionSheet title={hw.title} intro={hw.intro} questions={hw.questions} story={hw.story} mode={sub ? "review" : "preview"} answers={sub?.answers}>
         <div className="bar">
           {sub ? (
             <button className="ghost" onClick={() => act("reopen")} disabled={busy}>

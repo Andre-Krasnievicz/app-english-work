@@ -1,6 +1,13 @@
-import type { Question } from "./types";
+import { isStory, parseStory } from "./story";
+import type { Question, Story } from "./types";
 
-export type ParsedHomework = { intro: string; questions: Question[] };
+export type ParsedHomework = {
+  intro: string;
+  questions: Question[];
+  story: Story | null;
+  /** Problems the teacher should see in the preview. They don't block publishing. */
+  warnings: string[];
+};
 
 const QUESTION = /^\s*(\d+)\s*[.)\-:]\s*(.*)$/;
 const OPTION = /^\s*\(?([a-hA-H])\s*[).:\-]\s*(.+)$/;
@@ -31,9 +38,13 @@ function readMark(raw: string): { text: string; correct: boolean } {
  *   b) went *                         <- option marked as correct
  *   2) They ___ TV. a) is b) are *    <- options on the same line also work
  *   3. Write about your weekend.      <- no options = written answer
+ *
+ * Text with numbered blanks, like "(1) ______", is a story instead: see parseStory.
  */
 export function parseHomework(text: string): ParsedHomework {
-  const out: ParsedHomework = { intro: "", questions: [] };
+  if (isStory(text)) return parseStory(text);
+
+  const out: ParsedHomework = { intro: "", questions: [], story: null, warnings: [] };
   let q: Question | null = null;
 
   const addOption = (raw: string) => {

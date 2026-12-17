@@ -2,13 +2,14 @@ import "server-only";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "./db/client";
 import { homeworks, submissions, type HomeworkRow, type SubmissionRow } from "./db/schema";
-import type { Answers, Homework, Question, Submission } from "./types";
+import type { Answers, Homework, Question, Story, Submission } from "./types";
 
 const toHomework = (r: HomeworkRow): Homework => ({
   id: r.id,
   title: r.title,
   intro: r.intro,
   questions: r.questions,
+  story: r.story ?? null,
   createdAt: r.createdAt.toISOString(),
 });
 
@@ -41,7 +42,7 @@ export async function getHomework(id: string) {
   return { homework: toHomework(row.homeworks), submission: toSubmission(row.submissions) };
 }
 
-export async function createHomework(input: { title: string; intro: string; questions: Question[] }) {
+export async function createHomework(input: { title: string; intro: string; questions: Question[]; story: Story | null }) {
   const db = await getDb();
   const [row] = await db.insert(homeworks).values(input).returning();
   return toHomework(row);

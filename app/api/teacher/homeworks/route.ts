@@ -22,6 +22,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "No numbered questions found (1., 2., …)." }, { status: 400 });
   }
 
-  const hw = await createHomework({ title: title || "Homework", ...parsed });
+  const { intro, questions, story } = parsed;
+  const hw = await createHomework({ title: title || "Homework", intro, questions, story });
   return NextResponse.json(hw, { status: 201 });
 }

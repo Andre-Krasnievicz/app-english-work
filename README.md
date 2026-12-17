@@ -38,7 +38,7 @@ Funciona na Vercel: crie o projeto, defina `DATABASE_URL` e `TEACHER_PASSWORD` n
 
 | Tabela | Colunas |
 |---|---|
-| `homeworks` | `id` (uuid), `title`, `intro`, `questions` (jsonb), `created_at` |
+| `homeworks` | `id` (uuid), `title`, `intro`, `questions` (jsonb), `story` (jsonb, só no modo história), `created_at` |
 | `submissions` | `homework_id` (uuid, chave primária → `homeworks`, apaga junto), `answers` (jsonb), `submitted_at` |
 
 Como `homework_id` é a chave primária de `submissions`, cada dever só pode ser entregue uma vez. Para entregar de novo, o professor precisa reabrir o dever.
